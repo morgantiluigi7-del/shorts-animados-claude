@@ -23,6 +23,11 @@ export const FAMILIA: Record<string, Ficha> = {
   padre: { nombre: "Padre", piel: "#efbf98", pelo: "#4a3020", peinado: "corto", camisa: "#3d5a8a", pantalon: "#2a2f3a", zapato: "#22180f", alto: 1.0, ancho: 1.05, gafas: true },
   nina: { nombre: "Niña", piel: "#f3c8a2", pelo: "#2e1a12", peinado: "mono", camisa: "#e0463c", pantalon: "#2f4f8a", zapato: "#f0eee8", alto: 0.62, ancho: 0.9 },
   nino: { nombre: "Niño", piel: "#d9a07a", pelo: "#1e1410", peinado: "flequillo", camisa: "#2e8a57", pantalon: "#3a3a52", zapato: "#e04a3c", alto: 0.6, ancho: 0.9 },
+  // reparto histórico (Short Papá Noel vs Reyes): magos sin corona (Mateo no dice que fueran reyes) y el obispo Nicolás
+  melchor: { nombre: "Mago 1", piel: "#f2c9a4", pelo: "#e8e6e1", peinado: "calvo_lados", camisa: "#5b2a7a", pantalon: "#5b2a7a", zapato: "#2a1d18", alto: 1.0, ancho: 1.1, barba: "#ecebe6", collar: "#D6B26E" },
+  gaspar: { nombre: "Mago 2", piel: "#eab48c", pelo: "#a0522d", peinado: "rizos", camisa: "#b8402e", pantalon: "#b8402e", zapato: "#2a1d18", alto: 1.02, ancho: 1.05, barba: "#a0522d", collar: "#D6B26E" },
+  baltasar: { nombre: "Mago 3", piel: "#6b3e26", pelo: "#1a1210", peinado: "corto", camisa: "#2e7d5b", pantalon: "#2e7d5b", zapato: "#2a1d18", alto: 1.04, ancho: 1.05, barba: "#1a1210", collar: "#D6B26E" },
+  obispo: { nombre: "Nicolás", piel: "#f2c9a4", pelo: "#ecebe6", peinado: "calvo_lados", camisa: "#b8262c", pantalon: "#b8262c", zapato: "#3a2418", alto: 1.0, ancho: 1.1, barba: "#f4f2ee", collar: "#D6B26E" },
 };
 
 const linea = (g: CanvasRenderingContext2D, pts: P2[], w: number, col = TINTA) => {

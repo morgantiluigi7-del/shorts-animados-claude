@@ -49,8 +49,15 @@ export async function modelo(n: NombreModelo, variantes: Record<string, string> 
   const copia = g.scene.clone(true);
   aplicarEstilo(copia, variantes);
   let mezclador: THREE.AnimationMixer | null = null;
-  if (g.animations.length) { mezclador = new THREE.AnimationMixer(copia); mezclador.clipAction(g.animations[0]).play(); }
-  /** pose determinista en el segundo t (Remotion renderiza cuadros sueltos y en paralelo) */
-  const pon = (t: number) => { if (mezclador) mezclador.setTime(t); };
+  let acciones: THREE.AnimationAction[] = [];
+  if (g.animations.length) { const mz = new THREE.AnimationMixer(copia); mezclador = mz; acciones = g.animations.map((c) => { const a = mz.clipAction(c); a.play(); return a; }); }
+  /** pose determinista en el segundo t (Remotion renderiza cuadros sueltos y en paralelo).
+   *  porClip: tiempo propio de cada clip por nombre (p. ej. la cartera: { abrir: 0.5, polilla_vuela: 1.2 }) */
+  const pon = (t: number, porClip?: Record<string, number>) => {
+    if (!mezclador) return;
+    if (!porClip) { mezclador.setTime(t); return; }
+    acciones.forEach((a) => { a.time = porClip[a.getClip().name] ?? 0; });
+    mezclador.update(0);
+  };
   return { objeto: copia, pon };
 }
