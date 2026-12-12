@@ -7,7 +7,9 @@ import { staticFile } from "remotion";
 import { twoTone } from "../puente/shade";
 
 export type NombreModelo = "trineo_papanoel" | "camello" | "carroza_cabalgata" | "tejado_chimenea" | "balcon_espanol"
-  | "calle_espanola_noche" | "salon_navidad" | "belen" | "mesa_roscon" | "puerta_del_sol_reloj" | "kit_regalos" | "copos_nieve";
+  | "calle_espanola_noche" | "salon_navidad" | "belen" | "mesa_roscon" | "puerta_del_sol_reloj" | "kit_regalos" | "copos_nieve"
+  | "polo_norte_taller" | "aurora_boreal" | "desierto_oriente" | "palacio_oriental" | "estrella_belen" | "fuego_chimenea"
+  | "humo" | "fuegos_artificiales" | "confeti_caramelos" | "cartera";
 
 /** colores de manta de los camellos de cada Rey (de Luis) */
 export const CAMELLOS: Record<"melchor" | "gaspar" | "baltasar", Record<string, string>> = {
