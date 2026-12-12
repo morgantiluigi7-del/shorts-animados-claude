@@ -6,7 +6,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
 import { twoTone } from "../puente/shade";
 
-export type NombreModelo = "trineo_papanoel" | "camello" | "carroza_cabalgata" | "tejado_chimenea" | "balcon_espanol";
+export type NombreModelo = "trineo_papanoel" | "camello" | "carroza_cabalgata" | "tejado_chimenea" | "balcon_espanol"
+  | "calle_espanola_noche" | "salon_navidad" | "belen" | "mesa_roscon" | "puerta_del_sol_reloj" | "kit_regalos" | "copos_nieve";
 
 /** colores de manta de los camellos de cada Rey (de Luis) */
 export const CAMELLOS: Record<"melchor" | "gaspar" | "baltasar", Record<string, string>> = {

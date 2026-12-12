@@ -50,13 +50,17 @@ const Inner: React.FC = () => {
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   // el compositor de efectos necesita un par de cuadros para montar sus pasadas: esperamos antes de la captura
+  // la primera vez que se monta, el compositor de efectos aún no está listo: lo empujamos unos cuadros antes de capturar
   const { advance } = useThree();
+  const montado = React.useRef(false);
   useEffect(() => {
+    if (montado.current) return;
+    montado.current = true;
     const h = delayRender("pasadas de post");
     let k = 0;
-    const tick = () => { advance(performance.now()); if (++k < 4) setTimeout(tick, 30); else continueRender(h); };
+    const tick = () => { advance(performance.now()); if (++k < 3) setTimeout(tick, 30); else continueRender(h); };
     setTimeout(tick, 30);
-  }, [advance, f]);
+  }, [advance]);
   scene.fog = mundo.niebla;
   scene.background = new THREE.Color("#1a1020");
   const off = ((getInputProps() as { off?: Record<string, boolean> }).off ?? {});
@@ -84,9 +88,12 @@ const Inner: React.FC = () => {
   );
 };
 
+/** vista previa a media resolución: --scale=0.5 con --props '{"dpr":0.5}' (R3F sube el dpr a 1 si no se fuerza) */
+const dprOverride = () => (getInputProps() as { dpr?: number }).dpr;
+
 export const PruebaTestigo: React.FC = () => (
   <AbsoluteFill style={{ background: "#1a1020" }}>
-    <ThreeCanvas width={1080} height={1920} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+    <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 42, near: 0.1, far: 200 }}>
       <Inner />
     </ThreeCanvas>
